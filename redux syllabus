@@ -1,0 +1,261 @@
+Here is a **complete Redux Toolkit (RTK) Full Course in one structured roadmap** — from zero to advanced (React + real-world patterns).
+
+---
+
+# 🚀 Redux Toolkit Full Course (RTK Complete Guide)
+
+## 🧠 1. What is Redux Toolkit?
+
+Redux Toolkit (RTK) is the **official, modern way to write Redux**.
+
+It solves old Redux problems like:
+
+* Too much boilerplate ❌
+* Complex store setup ❌
+* Repetitive actions & reducers ❌
+
+Now RTK gives:
+
+* Simple store setup
+* Auto-generated actions
+* Less code
+* Best practices built-in
+
+👉 RTK = “Redux made easy” ([Redux Toolkit][1])
+
+---
+
+# ⚙️ 2. Installation
+
+```bash
+npm install @reduxjs/toolkit react-redux
+```
+
+---
+
+# 🏗️ 3. Core Concepts of Redux Toolkit
+
+You must understand these 5 things:
+
+### 1. Store
+
+Global state container
+
+### 2. Slice
+
+A feature-based state module
+
+### 3. Action
+
+Describes “what happened”
+
+### 4. Reducer
+
+Updates state based on action
+
+### 5. Dispatch
+
+Sends action to store
+
+---
+
+# 🧱 4. Setup Redux Store
+
+```js
+import { configureStore } from '@reduxjs/toolkit'
+import counterReducer from './counterSlice'
+
+export const store = configureStore({
+  reducer: {
+    counter: counterReducer
+  }
+})
+```
+
+---
+
+# ✂️ 5. Create Slice (MOST IMPORTANT)
+
+```js
+import { createSlice } from '@reduxjs/toolkit'
+
+const counterSlice = createSlice({
+  name: 'counter',
+  initialState: { value: 0 },
+  reducers: {
+    increment: (state) => {
+      state.value += 1
+    },
+    decrement: (state) => {
+      state.value -= 1
+    },
+    addByAmount: (state, action) => {
+      state.value += action.payload
+    }
+  }
+})
+
+export const { increment, decrement, addByAmount } = counterSlice.actions
+export default counterSlice.reducer
+```
+
+---
+
+# ⚛️ 6. Connect Redux with React
+
+```js
+import { Provider } from 'react-redux'
+import { store } from './store'
+
+<Provider store={store}>
+  <App />
+</Provider>
+```
+
+---
+
+# 🔄 7. Use Redux State in Component
+
+```js
+import { useSelector, useDispatch } from 'react-redux'
+import { increment } from './counterSlice'
+
+function Counter() {
+  const count = useSelector(state => state.counter.value)
+  const dispatch = useDispatch()
+
+  return (
+    <>
+      <h1>{count}</h1>
+      <button onClick={() => dispatch(increment())}>
+        Increase
+      </button>
+    </>
+  )
+}
+```
+
+---
+
+# 🌐 8. Async Logic (createAsyncThunk)
+
+Used for API calls:
+
+```js
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
+
+export const fetchUsers = createAsyncThunk(
+  'users/fetchUsers',
+  async () => {
+    const res = await fetch('https://jsonplaceholder.typicode.com/users')
+    return res.json()
+  }
+)
+```
+
+---
+
+### Slice with async handling:
+
+```js
+const userSlice = createSlice({
+  name: 'users',
+  initialState: {
+    data: [],
+    status: 'idle'
+  },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchUsers.pending, (state) => {
+        state.status = 'loading'
+      })
+      .addCase(fetchUsers.fulfilled, (state, action) => {
+        state.data = action.payload
+        state.status = 'success'
+      })
+      .addCase(fetchUsers.rejected, (state) => {
+        state.status = 'failed'
+      })
+  }
+})
+```
+
+---
+
+# ⚡ 9. RTK Query (Modern API Handling)
+
+Instead of `useEffect + fetch`, RTK Query handles everything:
+
+```js
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react'
+
+export const api = createApi({
+  reducerPath: 'api',
+  baseQuery: fetchBaseQuery({ baseUrl: 'https://api.example.com' }),
+  endpoints: (builder) => ({
+    getUsers: builder.query({
+      query: () => '/users'
+    })
+  })
+})
+```
+
+Use in component:
+
+```js
+const { data, isLoading } = api.useGetUsersQuery()
+```
+
+---
+
+# 🧠 10. Folder Structure (Best Practice)
+
+```
+src/
+  app/
+    store.js
+  features/
+    counter/
+      counterSlice.js
+    users/
+      userSlice.js
+```
+
+---
+
+# 🔥 11. Redux Toolkit Workflow
+
+1. Create slice
+2. Add reducer to store
+3. Wrap app with Provider
+4. Use useSelector & useDispatch
+5. (Optional) use createAsyncThunk / RTK Query
+
+---
+
+# 🎯 12. When to Use Redux Toolkit?
+
+Use RTK when:
+
+* Large React app
+* Complex state sharing
+* Many components need same data
+* API-heavy apps
+
+Don’t use RTK when:
+
+* Simple small project
+* Only 1–2 states shared
+
+---
+
+# 📌 13. Best Learning Path (Full Course Order)
+
+1. Redux basics (state, actions, reducers)
+2. configureStore
+3. createSlice
+4. React Redux hooks
+5. asyncThunk
+6. RTK Query
+7. Real project (CRUD app)

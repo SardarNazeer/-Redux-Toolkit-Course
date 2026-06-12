@@ -1,0 +1,96 @@
+## 🧠 Introduction to Redux Toolkit (RTK)
+
+Redux Toolkit (RTK) is the **official, modern, and recommended way to use Redux in React applications**. It was created to solve the main problems of traditional Redux like **too much boilerplate code, complex setup, and repetitive logic**.
+
+---
+
+## ⚡ What is Redux Toolkit?
+
+Redux Toolkit is a **set of tools and best practices** that simplifies Redux state management.
+
+👉 In simple words:
+
+> Redux Toolkit = Redux but easier, shorter, and more powerful
+
+It helps you manage **global state** in large React applications in a clean and scalable way.
+
+---
+
+## ❌ Problems with old Redux
+
+Before Redux Toolkit, Redux had issues like:
+
+* Too much code for actions and reducers
+* Manual store configuration
+* Repetitive switch-case reducers
+* Hard to maintain large apps
+* Complex async handling
+
+---
+
+## ✅ Why Redux Toolkit was created
+
+Redux Toolkit was designed to:
+
+* Reduce boilerplate code
+* Simplify store setup
+* Make reducers easier to write
+* Handle immutability automatically
+* Provide built-in best practices
+* Improve developer experience
+
+---
+
+## 🧱 Core idea of Redux Toolkit
+
+Redux Toolkit is based on 3 main concepts:
+
+### 1. Store
+
+A central place where all application state is stored.
+
+### 2. Slice
+
+A “slice” is a portion of state + its logic (reducers + actions together).
+
+### 3. Reducer logic
+
+Functions that update state based on actions.
+
+---
+
+## 🚀 Key features of Redux Toolkit
+
+* `configureStore()` → easy store setup
+* `createSlice()` → combines reducers + actions
+* `createAsyncThunk()` → handles API calls easily
+* Built-in Immer → allows writing “mutating” logic safely
+* DevTools support out of the box
+
+---
+
+## 📦 Simple Example Idea
+
+Instead of writing long Redux code, RTK lets you do this in a few lines:
+
+```js
+const counterSlice = createSlice({
+  name: "counter",
+  initialState: { value: 0 },
+  reducers: {
+    increment: (state) => {
+      state.value += 1
+    }
+  }
+})
+```
+
+---
+
+## 🎯 When to use Redux Toolkit?
+
+Use RTK when:
+
+* Your app has **shared state across many components**
+* You are building **medium to large React applications**
+* You need **predictable state management**
